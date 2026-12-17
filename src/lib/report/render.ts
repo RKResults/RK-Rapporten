@@ -115,8 +115,13 @@ export function renderRapport(ruw: RapportData, opt: RenderOpties = {}): string 
     .filter(Boolean)
     .map((r, i, arr) => {
       const eigen = i === arr.length - 1;
+      const naamRuw = r.naam ?? "";
+      const naam =
+        eigen && (d.positie || "").trim() && !/^\s*\d/.test(naamRuw)
+          ? ((d.positie || "").trim().replace(/\.$/, "") + ". " + naamRuw)
+          : naamRuw;
       return `<tr class="${eigen ? "eigen" : i % 2 === 1 ? "zebra" : ""}">
-        <td class="naam">${inline(r.naam)}</td>
+        <td class="naam">${inline(naam)}</td>
         <td>${inline(r.reviews)}</td>
         <td>${inline(r.score)}</td>
         <td>${inline(r.extra)}</td>
